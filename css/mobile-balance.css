@@ -1,0 +1,555 @@
+/* تحسينات التوازن للشاشات الصغيرة */
+
+/* ===== متغيرات خاصة بالتوازن ===== */
+:root {
+    --mobile-spacing-xs: 8px;
+    --mobile-spacing-sm: 12px;
+    --mobile-spacing-md: 16px;
+    --mobile-spacing-lg: 24px;
+    --mobile-spacing-xl: 32px;
+    
+    --mobile-font-xs: 0.75rem;
+    --mobile-font-sm: 0.875rem;
+    --mobile-font-md: 1rem;
+    --mobile-font-lg: 1.125rem;
+    --mobile-font-xl: 1.25rem;
+    
+    --mobile-icon-xs: 16px;
+    --mobile-icon-sm: 20px;
+    --mobile-icon-md: 24px;
+    --mobile-icon-lg: 28px;
+    --mobile-icon-xl: 32px;
+}
+
+/* ===== تحسينات عامة للتوازن ===== */
+@media (max-width: 768px) {
+    /* تحسين المسافات العامة */
+    .container {
+        padding-left: var(--mobile-spacing-md);
+        padding-right: var(--mobile-spacing-md);
+    }
+    
+    /* تحسين العناوين */
+    h1 {
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
+        line-height: 1.2;
+        margin-bottom: var(--mobile-spacing-md);
+    }
+    
+    h2 {
+        font-size: clamp(1.25rem, 3.5vw, 1.8rem);
+        line-height: 1.3;
+        margin-bottom: var(--mobile-spacing-sm);
+    }
+    
+    h3 {
+        font-size: clamp(1.1rem, 3vw, 1.4rem);
+        line-height: 1.4;
+        margin-bottom: var(--mobile-spacing-xs);
+    }
+    
+    /* تحسين الفقرات */
+    p {
+        font-size: var(--mobile-font-md);
+        line-height: 1.6;
+        margin-bottom: var(--mobile-spacing-sm);
+    }
+    
+    /* تحسين الأزرار */
+    .btn {
+        font-size: var(--mobile-font-md);
+        padding: var(--mobile-spacing-sm) var(--mobile-spacing-lg);
+        min-height: 44px; /* حد أدنى للمس المريح */
+        border-radius: 8px;
+    }
+    
+    /* تحسين الروابط */
+    a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        padding: var(--mobile-spacing-xs) 0;
+    }
+}
+
+/* ===== تحسينات الهيدر للتوازن ===== */
+@media (max-width: 768px) {
+    .header {
+        padding: var(--mobile-spacing-xs) 0;
+    }
+    
+    .nav-container {
+        padding: 0 var(--mobile-spacing-md);
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .logo h2 {
+        font-size: clamp(1rem, 3vw, 1.2rem);
+        margin-bottom: 2px;
+    }
+    
+    .logo p {
+        font-size: clamp(0.7rem, 2.5vw, 0.8rem);
+    }
+    
+    /* تحسين أيقونة الهامبرغر للتوازن */
+    .hamburger {
+        width: 44px;
+        height: 44px;
+        padding: var(--mobile-spacing-xs);
+        margin-left: var(--mobile-spacing-xs);
+    }
+}
+
+/* ===== تحسينات القسم الرئيسي للتوازن ===== */
+@media (max-width: 768px) {
+    .hero {
+        padding: calc(80px + var(--mobile-spacing-lg)) var(--mobile-spacing-md) var(--mobile-spacing-xl);
+        min-height: 70vh;
+    }
+    
+    .hero-content {
+        gap: var(--mobile-spacing-xl);
+        text-align: center;
+    }
+    
+    .hero-text {
+        max-width: 100%;
+    }
+    
+    .hero-buttons {
+        gap: var(--mobile-spacing-sm);
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .hero-buttons .btn {
+        flex: 1;
+        min-width: 140px;
+        max-width: 200px;
+    }
+    
+    .candidate-photo {
+        max-width: min(300px, 80vw);
+        height: auto;
+        border-radius: 12px;
+    }
+}
+
+/* ===== تحسينات قسم الرؤية للتوازن ===== */
+@media (max-width: 768px) {
+    .vision {
+        padding: var(--mobile-spacing-xl) var(--mobile-spacing-md);
+    }
+    
+    .vision-grid {
+        gap: var(--mobile-spacing-lg);
+        grid-template-columns: 1fr;
+    }
+    
+    .vision-card {
+        padding: var(--mobile-spacing-lg);
+        text-align: center;
+        border-radius: 12px;
+    }
+    
+    .vision-card i {
+        margin-bottom: var(--mobile-spacing-md);
+        font-size: 2rem;
+        width: 60px;
+        height: 60px;
+    }
+    
+    .vision-card h3 {
+        margin-bottom: var(--mobile-spacing-sm);
+        font-size: var(--mobile-font-lg);
+    }
+    
+    .vision-card p {
+        font-size: var(--mobile-font-sm);
+        line-height: 1.5;
+    }
+}
+
+/* ===== تحسينات الإحصائيات للتوازن ===== */
+@media (max-width: 768px) {
+    .stats {
+        padding: var(--mobile-spacing-xl) var(--mobile-spacing-md);
+    }
+    
+    .stats-grid {
+        gap: var(--mobile-spacing-lg);
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .stat-item {
+        padding: var(--mobile-spacing-lg) var(--mobile-spacing-md);
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-size: clamp(2rem, 6vw, 2.5rem);
+        margin-bottom: var(--mobile-spacing-xs);
+    }
+    
+    .stat-label {
+        font-size: var(--mobile-font-sm);
+    }
+}
+
+/* ===== تحسينات قسم الأخبار للتوازن ===== */
+@media (max-width: 768px) {
+    .news {
+        padding: var(--mobile-spacing-xl) var(--mobile-spacing-md);
+    }
+    
+    .news-grid {
+        gap: var(--mobile-spacing-lg);
+        grid-template-columns: 1fr;
+    }
+    
+    .news-card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    
+    .news-card img {
+        height: 180px;
+        object-fit: cover;
+    }
+    
+    .news-content {
+        padding: var(--mobile-spacing-lg);
+    }
+    
+    .news-content h3 {
+        font-size: var(--mobile-font-lg);
+        margin-bottom: var(--mobile-spacing-xs);
+    }
+    
+    .news-content p {
+        font-size: var(--mobile-font-sm);
+        margin-bottom: var(--mobile-spacing-sm);
+    }
+    
+    .news-date {
+        font-size: var(--mobile-font-xs);
+    }
+}
+
+/* ===== تحسينات الفوتر للتوازن ===== */
+@media (max-width: 768px) {
+    .footer {
+        padding: var(--mobile-spacing-xl) var(--mobile-spacing-md) var(--mobile-spacing-lg);
+    }
+    
+    .footer-content {
+        gap: var(--mobile-spacing-xl);
+        text-align: center;
+    }
+    
+    .footer-section h3,
+    .footer-section h4 {
+        font-size: var(--mobile-font-lg);
+        margin-bottom: var(--mobile-spacing-sm);
+    }
+    
+    .footer-section p,
+    .footer-section li {
+        font-size: var(--mobile-font-sm);
+        line-height: 1.5;
+    }
+    
+    .social-links {
+        gap: var(--mobile-spacing-sm);
+        justify-content: center;
+        margin-top: var(--mobile-spacing-md);
+    }
+    
+    .contact-info p {
+        justify-content: center;
+        gap: var(--mobile-spacing-sm);
+        margin-bottom: var(--mobile-spacing-sm);
+    }
+}
+
+/* ===== تحسينات للشاشات الصغيرة جداً (480px وأقل) ===== */
+@media (max-width: 480px) {
+    :root {
+        --mobile-spacing-xs: 6px;
+        --mobile-spacing-sm: 10px;
+        --mobile-spacing-md: 12px;
+        --mobile-spacing-lg: 18px;
+        --mobile-spacing-xl: 24px;
+    }
+    
+    .container {
+        padding-left: var(--mobile-spacing-sm);
+        padding-right: var(--mobile-spacing-sm);
+    }
+    
+    /* تحسين الهيدر */
+    .nav-container {
+        padding: 0 var(--mobile-spacing-sm);
+        min-height: 56px;
+    }
+    
+    .hamburger {
+        width: 40px;
+        height: 40px;
+    }
+    
+    /* تحسين القسم الرئيسي */
+    .hero {
+        padding: calc(70px + var(--mobile-spacing-md)) var(--mobile-spacing-sm) var(--mobile-spacing-lg);
+    }
+    
+    .hero-buttons .btn {
+        min-width: 120px;
+        font-size: var(--mobile-font-sm);
+        padding: var(--mobile-spacing-sm) var(--mobile-spacing-md);
+    }
+    
+    /* تحسين الكروت */
+    .vision-card,
+    .news-content {
+        padding: var(--mobile-spacing-md);
+    }
+    
+    .vision-card i {
+        width: 50px;
+        height: 50px;
+        font-size: 1.8rem;
+    }
+    
+    /* تحسين الإحصائيات */
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: var(--mobile-spacing-md);
+    }
+    
+    .stat-item {
+        padding: var(--mobile-spacing-md);
+    }
+    
+    /* تحسين وسائل التواصل */
+    .social-links a {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .social-links a i {
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== تحسينات للشاشات الصغيرة جداً جداً (360px وأقل) ===== */
+@media (max-width: 360px) {
+    :root {
+        --mobile-spacing-xs: 4px;
+        --mobile-spacing-sm: 8px;
+        --mobile-spacing-md: 10px;
+        --mobile-spacing-lg: 14px;
+        --mobile-spacing-xl: 20px;
+    }
+    
+    /* تحسين الخطوط */
+    h1 {
+        font-size: clamp(1.3rem, 5vw, 1.8rem);
+    }
+    
+    h2 {
+        font-size: clamp(1.1rem, 4vw, 1.5rem);
+    }
+    
+    h3 {
+        font-size: clamp(1rem, 3.5vw, 1.2rem);
+    }
+    
+    p, .btn {
+        font-size: var(--mobile-font-sm);
+    }
+    
+    /* تحسين الأزرار */
+    .btn {
+        min-height: 40px;
+        padding: var(--mobile-spacing-xs) var(--mobile-spacing-sm);
+    }
+    
+    /* تحسين الهامبرغر */
+    .hamburger {
+        width: 36px;
+        height: 36px;
+    }
+    
+    /* تحسين الأيقونات */
+    .vision-card i {
+        width: 44px;
+        height: 44px;
+        font-size: 1.6rem;
+    }
+    
+    .social-links a {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .social-links a i {
+        font-size: 0.8rem;
+    }
+    
+    /* تحسين المسافات */
+    .hero,
+    .vision,
+    .news,
+    .stats {
+        padding-top: var(--mobile-spacing-lg);
+        padding-bottom: var(--mobile-spacing-lg);
+    }
+}
+
+/* ===== تحسينات الاتجاه الأفقي للهواتف ===== */
+@media (max-width: 768px) and (orientation: landscape) and (max-height: 500px) {
+    .hero {
+        padding-top: calc(60px + var(--mobile-spacing-sm));
+        padding-bottom: var(--mobile-spacing-md);
+        min-height: 60vh;
+    }
+    
+    .hero-content {
+        gap: var(--mobile-spacing-lg);
+    }
+    
+    .hero-text h1 {
+        font-size: clamp(1.2rem, 3vw, 1.6rem);
+        margin-bottom: var(--mobile-spacing-xs);
+    }
+    
+    .hero-text h2 {
+        font-size: clamp(1rem, 2.5vw, 1.3rem);
+        margin-bottom: var(--mobile-spacing-xs);
+    }
+    
+    .hero-text p {
+        font-size: var(--mobile-font-sm);
+        margin-bottom: var(--mobile-spacing-sm);
+    }
+    
+    .candidate-photo {
+        max-width: min(200px, 30vw);
+    }
+    
+    .vision-card i {
+        width: 40px;
+        height: 40px;
+        font-size: 1.4rem;
+    }
+    
+    .social-links a {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* ===== تحسينات خاصة بالأجهزة اللمسية ===== */
+@media (hover: none) and (pointer: coarse) {
+    /* زيادة المساحة القابلة للمس */
+    .btn,
+    .social-links a,
+    .hamburger,
+    .nav-menu a {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* تحسين المسافات بين العناصر القابلة للمس */
+    .hero-buttons {
+        gap: var(--mobile-spacing-md);
+    }
+    
+    .social-links {
+        gap: var(--mobile-spacing-md);
+    }
+    
+    .nav-menu {
+        gap: var(--mobile-spacing-lg);
+    }
+    
+    .nav-menu a {
+        padding: var(--mobile-spacing-md) var(--mobile-spacing-lg);
+        border-radius: 8px;
+    }
+}
+
+/* ===== تحسينات الأداء للشاشات الصغيرة ===== */
+@media (max-width: 768px) {
+    /* تحسين الرسم */
+    .hero,
+    .vision,
+    .stats,
+    .news,
+    .footer {
+        contain: layout style paint;
+    }
+    
+    /* تحسين التحديث */
+    .vision-card,
+    .news-card,
+    .btn {
+        contain: layout;
+    }
+    
+    /* تقليل التعقيد البصري */
+    .vision-card,
+    .news-card {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* ===== تحسينات إمكانية الوصول ===== */
+@media (max-width: 768px) {
+    /* تحسين التباين */
+    .btn {
+        border: 1px solid transparent;
+    }
+    
+    .btn:focus {
+        outline: 2px solid #4299e1;
+        outline-offset: 2px;
+    }
+    
+    /* تحسين حجم النص للقراءة */
+    .vision-card p,
+    .news-content p {
+        font-size: max(var(--mobile-font-sm), 14px);
+    }
+    
+    /* تحسين التباعد للقراءة */
+    p {
+        line-height: max(1.5, 1.2em);
+    }
+}
+
+/* ===== تحسينات للحركة المقللة ===== */
+@media (prefers-reduced-motion: reduce) and (max-width: 768px) {
+    .vision-card,
+    .news-card,
+    .btn,
+    .social-links a,
+    .hamburger {
+        transition: none;
+    }
+    
+    .vision-card:hover,
+    .news-card:hover,
+    .btn:hover,
+    .social-links a:hover {
+        transform: none;
+    }
+}

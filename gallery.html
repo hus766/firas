@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الصور - الأستاذ فراس رحيم مجيسر</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="performance-mobile.css">
+    <link rel="stylesheet" href="css/icons-mobile-enhanced.css">
+    <link rel="stylesheet" href="css/mobile-balance.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .gallery-hero {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+            color: var(--light-color);
+            padding: 140px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0h100v100H0z' fill='none'/%3E%3Ccircle cx='50' cy='50' r='20' fill='none' stroke='rgba(255,255,255,0.1)' stroke-width='0.5'/%3E%3C/svg%3E") repeat;
+            opacity: 0.1;
+        }
+
+        .gallery-filters {
+            padding: 60px 20px 40px;
+            background: var(--light-color);
+            text-align: center;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            background: var(--background-light);
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--secondary-color);
+            color: var(--light-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(26, 54, 93, 0.8), rgba(56, 161, 105, 0.8));
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            font-size: 3rem;
+            color: var(--light-color);
+            margin-bottom: 1rem;
+        }
+
+        .gallery-overlay h3 {
+            color: var(--light-color);
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-overlay p {
+            color: var(--light-color);
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .gallery-section {
+            padding: 40px 20px 80px;
+            background: var(--background-light);
+        }
+
+        .stats-gallery {
+            padding: 60px 20px;
+            background: var(--primary-color);
+            color: var(--light-color);
+            text-align: center;
+        }
+
+        .stats-gallery h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .stat-gallery {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-gallery i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .stat-gallery .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-gallery .label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2>الأستاذ فراس رحيم مجيسر</h2>
+                    <p>صوتٌ للعطاء، وعدٌ للتغيير</p>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">من هو الأستاذ فراس</a></li>
+                    <li><a href="program.html">البرنامج الانتخابي</a></li>
+                    <li><a href="achievements.html">الإنجازات</a></li>
+                    <li><a href="gallery.html" class="active">معرض الصور</a></li>
+                    <li><a href="join.html">انضم للحملة</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="gallery-hero">
+        <div class="container">
+            <h1>معرض الصور</h1>
+            <p>لحظات مميزة من مسيرة العطاء والخدمة المجتمعية</p>
+        </div>
+    </section>
+
+    <!-- فلاتر المعرض -->
+    <section class="gallery-filters">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">جميع الصور</button>
+                <button class="filter-btn" data-filter="events">الفعاليات</button>
+                <button class="filter-btn" data-filter="charity">الأعمال الخيرية</button>
+                <button class="filter-btn" data-filter="meetings">اللقاءات</button>
+                <button class="filter-btn" data-filter="projects">المشاريع</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض الصور -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-grid">
+                <!-- صور الفعاليات -->
+                <div class="gallery-item" data-category="events">
+                    <img src="images/news1.svg" alt="فعالية في الشعلة">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h3>لقاء أهالي الشعلة</h3>
+                        <p>جولة ميدانية للاستماع لهموم المواطنين</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="charity">
+                    <img src="images/news2.svg" alt="برنامج دعم الأيتام">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h3>برنامج دعم الأيتام</h3>
+                        <p>مبادرة لدعم 200 طفل يتيم في بغداد</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="meetings">
+                    <img src="images/news3.svg" alt="ورشة عمل للشباب">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h3>ورشة عمل للشباب</h3>
+                        <p>تدريب على ريادة الأعمال والمشاريع الصغيرة</p>
+                    </div>
+                </div>
+
+                <!-- صور إضافية -->
+                <div class="gallery-item" data-category="events">
+                    <svg width="300" height="250" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="250" fill="#e8f5e8"/>
+                        <circle cx="150" cy="125" r="60" fill="#38a169"/>
+                        <text x="150" y="135" text-anchor="middle" fill="white" font-size="16" font-weight="bold">مؤتمر صحفي</text>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h3>مؤتمر صحفي</h3>
+                        <p>إعلان البرنامج الانتخابي</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="charity">
+                    <svg width="300" height="250" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="250" fill="#f0f8ff"/>
+                        <rect x="50" y="50" width="200" height="150" fill="#2d5aa0" rx="10"/>
+                        <text x="150" y="135" text-anchor="middle" fill="white" font-size="14" font-weight="bold">توزيع المساعدات</text>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h3>توزيع المساعدات</h3>
+                        <p>توزيع السلة الغذائية على العوائل المحتاجة</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="projects">
+                    <svg width="300" height="250" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="250" fill="#fff5f5"/>
+                        <polygon points="150,50 200,100 150,150 100,100" fill="#e53e3e"/>
+                        <text x="150" y="200" text-anchor="middle" fill="#2d3748" font-size="14" font-weight="bold">مشروع تطوير</text>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h3>مشروع تطوير الأحياء</h3>
+                        <p>تحسين البنية التحتية في المناطق الشعبية</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="meetings">
+                    <svg width="300" height="250" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="250" fill="#f7fafc"/>
+                        <ellipse cx="150" cy="125" rx="80" ry="50" fill="#805ad5"/>
+                        <text x="150" y="135" text-anchor="middle" fill="white" font-size="14" font-weight="bold">لقاء مع الوجهاء</text>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h3>لقاء مع الوجهاء</h3>
+                        <p>مناقشة احتياجات المجتمع المحلي</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="events">
+                    <svg width="300" height="250" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="250" fill="#e6fffa"/>
+                        <circle cx="150" cy="125" r="70" fill="#38b2ac"/>
+                        <text x="150" y="135" text-anchor="middle" fill="white" font-size="14" font-weight="bold">حفل تكريم</text>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h3>حفل تكريم المتطوعين</h3>
+                        <p>تقدير جهود المتطوعين في الحملة</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="projects">
+                    <svg width="300" height="250" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="250" fill="#fffaf0"/>
+                        <rect x="75" y="75" width="150" height="100" fill="#d69e2e" rx="15"/>
+                        <text x="150" y="135" text-anchor="middle" fill="white" font-size="14" font-weight="bold">مشروع تعليمي</text>
+                    </svg>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h3>مشروع تعليمي</h3>
+                        <p>دعم المدارس وتوفير المستلزمات التعليمية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- إحصائيات المعرض -->
+    <section class="stats-gallery">
+        <div class="container">
+            <h2>إحصائيات المعرض</h2>
+            <div class="gallery-stats">
+                <div class="stat-gallery">
+                    <i class="fas fa-camera"></i>
+                    <div class="number">150+</div>
+                    <div class="label">صورة موثقة</div>
+                </div>
+                <div class="stat-gallery">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div class="number">25+</div>
+                    <div class="label">فعالية مصورة</div>
+                </div>
+                <div class="stat-gallery">
+                    <i class="fas fa-heart"></i>
+                    <div class="number">50+</div>
+                    <div class="label">عمل خيري</div>
+                </div>
+                <div class="stat-gallery">
+                    <i class="fas fa-handshake"></i>
+                    <div class="number">100+</div>
+                    <div class="label">لقاء مجتمعي</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>الأستاذ فراس رحيم مجيسر</h3>
+                    <p>صوتٌ للعطاء، وعدٌ للتغيير</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1N5yyHKSvV/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.tiktok.com/@firasmjiser" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="about.html">من هو الأستاذ فراس</a></li>
+                        <li><a href="program.html">البرنامج الانتخابي</a></li>
+                        <li><a href="achievements.html">الإنجازات</a></li>
+                        <li><a href="join.html">انضم للحملة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +964 770 123 4567</p>
+                        <p><i class="fas fa-envelope"></i> info@firasraheem.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> بغداد، العراق</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 الأستاذ فراس رحيم مجيسر. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

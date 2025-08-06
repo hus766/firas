@@ -1,0 +1,480 @@
+/* تحسينات الأيقونات للشاشات الصغيرة */
+
+/* ===== تحسينات عامة للأيقونات ===== */
+:root {
+    --icon-primary: #1a365d;
+    --icon-secondary: #38a169;
+    --icon-accent: #2d5aa0;
+    --icon-hover: #4299e1;
+    --icon-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --icon-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --icon-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* تحسين عام لجميع الأيقونات */
+i[class*="fa"], .icon {
+    transition: var(--icon-transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== أيقونة الهامبرغر المحسنة ===== */
+.hamburger {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: var(--icon-transition);
+    position: relative;
+    z-index: 1001;
+}
+
+.hamburger:hover {
+    background: rgba(26, 54, 93, 0.1);
+    transform: scale(1.05);
+}
+
+.hamburger:active {
+    transform: scale(0.95);
+}
+
+.hamburger span {
+    width: 24px;
+    height: 2px;
+    background: var(--icon-primary);
+    margin: 2px 0;
+    transition: var(--icon-transition);
+    border-radius: 2px;
+    position: relative;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+    background: var(--icon-accent);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+    background: var(--icon-accent);
+}
+
+/* ===== أيقونات قسم الرؤية ===== */
+.vision-card i {
+    font-size: 2.5rem;
+    color: var(--icon-secondary);
+    margin-bottom: 1rem;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(56, 161, 105, 0.1), rgba(56, 161, 105, 0.05));
+    border-radius: 50%;
+    transition: var(--icon-transition);
+    box-shadow: var(--icon-shadow);
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.vision-card:hover i {
+    transform: scale(1.1) rotate(5deg);
+    color: var(--icon-hover);
+    box-shadow: var(--icon-shadow-hover);
+    background: linear-gradient(135deg, rgba(66, 153, 225, 0.15), rgba(66, 153, 225, 0.08));
+}
+
+/* ===== أيقونات وسائل التواصل الاجتماعي ===== */
+.social-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.social-links a {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--icon-primary), var(--icon-accent));
+    color: white;
+    border-radius: 12px;
+    transition: var(--icon-transition);
+    text-decoration: none;
+    box-shadow: var(--icon-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.social-links a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.social-links a:hover::before {
+    left: 100%;
+}
+
+.social-links a:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--icon-shadow-hover);
+}
+
+.social-links a:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+.social-links a i {
+    font-size: 1.2rem;
+    z-index: 1;
+}
+
+/* ألوان مخصصة لكل منصة */
+.social-links a[href*="facebook"] {
+    background: linear-gradient(135deg, #1877f2, #42a5f5);
+}
+
+.social-links a[href*="telegram"] {
+    background: linear-gradient(135deg, #0088cc, #29b6f6);
+}
+
+.social-links a[href*="instagram"] {
+    background: linear-gradient(135deg, #e4405f, #fd1d1d, #fcb045);
+}
+
+.social-links a[href*="youtube"] {
+    background: linear-gradient(135deg, #ff0000, #ff5722);
+}
+
+.social-links a[href*="tiktok"] {
+    background: linear-gradient(135deg, #000000, #ff0050);
+}
+
+/* ===== أيقونات معلومات الاتصال ===== */
+.contact-info p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 8px 0;
+}
+
+.contact-info i {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--icon-secondary);
+    color: white;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+/* ===== تحسينات للشاشات المتوسطة (768px - 1024px) ===== */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .vision-card i {
+        font-size: 2.2rem;
+        width: 70px;
+        height: 70px;
+        padding: 15px;
+    }
+    
+    .social-links a {
+        width: 44px;
+        height: 44px;
+    }
+    
+    .social-links a i {
+        font-size: 1.1rem;
+    }
+}
+
+/* ===== تحسينات للشاشات الصغيرة (768px وأقل) ===== */
+@media (max-width: 768px) {
+    /* تحسين أيقونة الهامبرغر */
+    .hamburger {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .hamburger span {
+        width: 20px;
+        height: 2px;
+    }
+    
+    /* تحسين أيقونات قسم الرؤية */
+    .vision-card i {
+        font-size: 2rem;
+        width: 60px;
+        height: 60px;
+        padding: 12px;
+        margin-bottom: 0.8rem;
+    }
+    
+    /* تحسين أيقونات وسائل التواصل */
+    .social-links {
+        gap: 0.8rem;
+    }
+    
+    .social-links a {
+        width: 42px;
+        height: 42px;
+    }
+    
+    .social-links a i {
+        font-size: 1rem;
+    }
+    
+    /* تحسين أيقونات معلومات الاتصال */
+    .contact-info i {
+        width: 20px;
+        height: 20px;
+        font-size: 0.8rem;
+    }
+    
+    .contact-info p {
+        gap: 10px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== تحسينات للشاشات الصغيرة جداً (480px وأقل) ===== */
+@media (max-width: 480px) {
+    /* تحسين أيقونة الهامبرغر */
+    .hamburger {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .hamburger span {
+        width: 18px;
+        height: 2px;
+        margin: 1.5px 0;
+    }
+    
+    /* تحسين أيقونات قسم الرؤية */
+    .vision-card i {
+        font-size: 1.8rem;
+        width: 50px;
+        height: 50px;
+        padding: 10px;
+        margin-bottom: 0.6rem;
+    }
+    
+    /* تحسين أيقونات وسائل التواصل */
+    .social-links {
+        gap: 0.6rem;
+    }
+    
+    .social-links a {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+    }
+    
+    .social-links a i {
+        font-size: 0.9rem;
+    }
+    
+    /* تحسين أيقونات معلومات الاتصال */
+    .contact-info i {
+        width: 18px;
+        height: 18px;
+        font-size: 0.7rem;
+        border-radius: 4px;
+    }
+    
+    .contact-info p {
+        gap: 8px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ===== تحسينات للشاشات الصغيرة جداً جداً (360px وأقل) ===== */
+@media (max-width: 360px) {
+    /* تحسين أيقونة الهامبرغر */
+    .hamburger {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .hamburger span {
+        width: 16px;
+        height: 1.5px;
+    }
+    
+    /* تحسين أيقونات قسم الرؤية */
+    .vision-card i {
+        font-size: 1.6rem;
+        width: 45px;
+        height: 45px;
+        padding: 8px;
+    }
+    
+    /* تحسين أيقونات وسائل التواصل */
+    .social-links a {
+        width: 35px;
+        height: 35px;
+        border-radius: 8px;
+    }
+    
+    .social-links a i {
+        font-size: 0.8rem;
+    }
+    
+    /* تحسين أيقونات معلومات الاتصال */
+    .contact-info i {
+        width: 16px;
+        height: 16px;
+        font-size: 0.6rem;
+    }
+}
+
+/* ===== تأثيرات اللمس المحسنة ===== */
+@media (hover: none) and (pointer: coarse) {
+    /* تحسين تأثيرات اللمس للأجهزة اللمسية */
+    .hamburger:active {
+        background: rgba(26, 54, 93, 0.2);
+        transform: scale(0.9);
+    }
+    
+    .vision-card:active i {
+        transform: scale(0.95);
+    }
+    
+    .social-links a:active {
+        transform: scale(0.9);
+    }
+    
+    /* إزالة تأثيرات الـ hover للأجهزة اللمسية */
+    .hamburger:hover,
+    .vision-card:hover i,
+    .social-links a:hover {
+        transform: none;
+        background: initial;
+        color: initial;
+        box-shadow: initial;
+    }
+    
+    /* تأثيرات لمس بديلة */
+    .hamburger:focus,
+    .social-links a:focus {
+        outline: 2px solid var(--icon-hover);
+        outline-offset: 2px;
+    }
+}
+
+/* ===== تحسينات إضافية للأداء ===== */
+.hamburger,
+.vision-card i,
+.social-links a,
+.contact-info i {
+    /* تحسين الأداء */
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* تحسين التحميل */
+.social-links a::before {
+    will-change: left;
+}
+
+/* ===== تحسينات إمكانية الوصول ===== */
+.hamburger[aria-expanded="true"] {
+    background: rgba(26, 54, 93, 0.1);
+}
+
+.social-links a:focus-visible,
+.hamburger:focus-visible {
+    outline: 2px solid var(--icon-hover);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+/* تحسين التباين العالي */
+@media (prefers-contrast: high) {
+    .vision-card i {
+        border: 2px solid var(--icon-secondary);
+    }
+    
+    .social-links a {
+        border: 2px solid currentColor;
+    }
+    
+    .hamburger span {
+        background: #000;
+    }
+}
+
+/* تحسين الحركة المقللة */
+@media (prefers-reduced-motion: reduce) {
+    .hamburger,
+    .vision-card i,
+    .social-links a,
+    .contact-info i,
+    .social-links a::before {
+        transition: none;
+        animation: none;
+    }
+    
+    .hamburger:hover,
+    .vision-card:hover i,
+    .social-links a:hover {
+        transform: none;
+    }
+}
+
+/* ===== تحسينات خاصة بالاتجاه ===== */
+@media (orientation: landscape) and (max-height: 500px) {
+    .vision-card i {
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+    }
+    
+    .social-links a {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .social-links a i {
+        font-size: 0.8rem;
+    }
+}
+
+/* ===== تحسينات للشاشات عالية الكثافة ===== */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .hamburger span {
+        height: 1px;
+        box-shadow: 0 1px 0 var(--icon-primary);
+    }
+    
+    .vision-card i,
+    .social-links a i,
+    .contact-info i {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}

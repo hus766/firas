@@ -1,0 +1,65 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#38a169;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2f855a;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="unity" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  
+  <!-- خلفية -->
+  <rect width="400" height="300" fill="url(#bg5)"/>
+  <circle cx="200" cy="150" r="120" fill="url(#unity)"/>
+  
+  <!-- مجموعة من الأشخاص -->
+  <!-- الشخص الأول -->
+  <circle cx="150" cy="120" r="20" fill="#d4a574"/>
+  <rect x="135" y="140" width="30" height="40" fill="#1a365d" rx="15"/>
+  
+  <!-- الشخص الثاني -->
+  <circle cx="200" cy="110" r="22" fill="#d4a574"/>
+  <rect x="183" y="132" width="34" height="45" fill="#2d5aa0" rx="17"/>
+  
+  <!-- الشخص الثالث -->
+  <circle cx="250" cy="120" r="20" fill="#d4a574"/>
+  <rect x="235" y="140" width="30" height="40" fill="#e53e3e" rx="15"/>
+  
+  <!-- الشخص الرابع -->
+  <circle cx="120" cy="160" r="18" fill="#d4a574"/>
+  <rect x="107" y="178" width="26" height="35" fill="#805ad5" rx="13"/>
+  
+  <!-- الشخص الخامس -->
+  <circle cx="280" cy="160" r="18" fill="#d4a574"/>
+  <rect x="267" y="178" width="26" height="35" fill="#d69e2e" rx="13"/>
+  
+  <!-- الشخص السادس -->
+  <circle cx="170" cy="180" r="16" fill="#d4a574"/>
+  <rect x="159" y="196" width="22" height="30" fill="#38a169" rx="11"/>
+  
+  <!-- الشخص السابع -->
+  <circle cx="230" cy="180" r="16" fill="#d4a574"/>
+  <rect x="219" y="196" width="22" height="30" fill="#2d3748" rx="11"/>
+  
+  <!-- أيدي مرفوعة -->
+  <ellipse cx="140" cy="100" rx="8" ry="15" fill="#d4a574" transform="rotate(-30 140 100)"/>
+  <ellipse cx="190" cy="90" rx="8" ry="15" fill="#d4a574" transform="rotate(-10 190 90)"/>
+  <ellipse cx="210" cy="90" rx="8" ry="15" fill="#d4a574" transform="rotate(10 210 90)"/>
+  <ellipse cx="260" cy="100" rx="8" ry="15" fill="#d4a574" transform="rotate(30 260 100)"/>
+  
+  <!-- نجوم حول المجموعة -->
+  <polygon points="80,80 85,90 95,90 87,97 90,107 80,100 70,107 73,97 65,90 75,90" fill="#ffd700"/>
+  <polygon points="320,90 323,96 330,96 325,100 327,107 320,103 313,107 315,100 310,96 317,96" fill="#ffd700"/>
+  <polygon points="100,200 103,206 110,206 105,210 107,217 100,213 93,217 95,210 90,206 97,206" fill="#ffd700"/>
+  <polygon points="300,210 303,216 310,216 305,220 307,227 300,223 293,227 295,220 290,216 297,216" fill="#ffd700"/>
+  
+  <!-- شعار الوحدة -->
+  <circle cx="200" cy="150" r="5" fill="#ffd700"/>
+  <path d="M 200 145 L 195 155 L 205 155 Z" fill="#ffd700"/>
+  
+  <!-- النص -->
+  <rect x="50" y="250" width="300" height="40" fill="rgba(255,255,255,0.9)" rx="20"/>
+  <text x="200" y="275" text-anchor="middle" fill="#1a365d" font-family="Arial" font-size="18" font-weight="bold">انضم إلى حملة التغيير</text>
+</svg>

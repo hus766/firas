@@ -1,0 +1,45 @@
+<svg width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f0f8ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e6f3ff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- خلفية -->
+  <rect width="300" height="200" fill="url(#bg4)"/>
+  
+  <!-- طاولة -->
+  <ellipse cx="150" cy="140" rx="80" ry="20" fill="#8b4513"/>
+  <rect x="70" y="120" width="160" height="20" fill="#a0522d" rx="10"/>
+  
+  <!-- أشخاص حول الطاولة -->
+  <circle cx="100" cy="100" r="12" fill="#d4a574"/>
+  <circle cx="150" cy="90" r="12" fill="#d4a574"/>
+  <circle cx="200" cy="100" r="12" fill="#d4a574"/>
+  <circle cx="120" cy="110" r="12" fill="#d4a574"/>
+  <circle cx="180" cy="110" r="12" fill="#d4a574"/>
+  
+  <!-- أجسام -->
+  <rect x="94" y="112" width="12" height="20" fill="#2d5aa0" rx="6"/>
+  <rect x="144" y="102" width="12" height="25" fill="#38a169" rx="6"/>
+  <rect x="194" y="112" width="12" height="20" fill="#e53e3e" rx="6"/>
+  <rect x="114" y="122" width="12" height="18" fill="#805ad5" rx="6"/>
+  <rect x="174" y="122" width="12" height="18" fill="#d69e2e" rx="6"/>
+  
+  <!-- لابتوب -->
+  <rect x="130" y="115" width="40" height="25" fill="#2d3748" rx="3"/>
+  <rect x="132" y="117" width="36" height="18" fill="#4a5568" rx="2"/>
+  <rect x="134" y="119" width="32" height="14" fill="#68d391"/>
+  
+  <!-- أيقونات التعلم -->
+  <circle cx="50" cy="50" r="15" fill="#ffd700"/>
+  <text x="50" y="55" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">💡</text>
+  
+  <circle cx="250" cy="60" r="15" fill="#38a169"/>
+  <text x="250" y="65" text-anchor="middle" fill="white" font-family="Arial" font-size="12" font-weight="bold">📚</text>
+  
+  <!-- النص -->
+  <rect x="10" y="160" width="280" height="30" fill="rgba(45,90,160,0.9)" rx="5"/>
+  <text x="150" y="180" text-anchor="middle" fill="white" font-family="Arial" font-size="14" font-weight="bold">ورشة عمل للشباب</text>
+</svg>

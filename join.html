@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انضم للحملة - الأستاذ فراس رحيم مجيسر</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="performance-mobile.css">
+    <link rel="stylesheet" href="css/icons-mobile-enhanced.css">
+    <link rel="stylesheet" href="css/mobile-balance.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #2f855a 100%);
+            color: var(--light-color);
+            padding: 140px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0h100v100H0z' fill='none'/%3E%3Cpath d='M20 20h60v60H20z' fill='none' stroke='rgba(255,255,255,0.1)' stroke-width='0.5'/%3E%3C/svg%3E") repeat;
+            opacity: 0.1;
+        }
+
+        .join-call {
+            padding: 80px 20px;
+            background: var(--light-color);
+        }
+
+        .join-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .join-text h2 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .join-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .why-join h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .why-join ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .why-join li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .why-join li i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        .join-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .join-image img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .participation-ways {
+            padding: 80px 20px;
+            background: var(--background-light);
+        }
+
+        .participation-ways h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+        }
+
+        .ways-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .way-card {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .way-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(56, 161, 105, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .way-card:hover::before {
+            opacity: 1;
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+
+        .way-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .way-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--secondary-color), #2f855a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .way-card:hover .way-icon {
+            transform: rotateY(360deg);
+        }
+
+        .way-icon i {
+            font-size: 2rem;
+            color: var(--light-color);
+        }
+
+        .way-card h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .way-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .way-card ul {
+            list-style: none;
+            padding: 0;
+            text-align: right;
+        }
+
+        .way-card li {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            padding-right: 1.5rem;
+            position: relative;
+        }
+
+        .way-card li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .volunteer-form {
+            padding: 80px 20px;
+            background: var(--light-color);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--background-light);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-container p {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-label:hover {
+            background: rgba(56, 161, 105, 0.1);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary-color);
+        }
+
+        .encouragement {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: var(--light-color);
+        }
+
+        .encouragement h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .encouragement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .encouragement-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .encouragement-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .encouragement-card i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .encouragement-card p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .encouragement-card h4 {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .join-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .ways-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2>الأستاذ فراس رحيم مجيسر</h2>
+                    <p>صوتٌ للعطاء، وعدٌ للتغيير</p>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">من هو الأستاذ فراس</a></li>
+                    <li><a href="program.html">البرنامج الانتخابي</a></li>
+                    <li><a href="achievements.html">الإنجازات</a></li>
+                    <li><a href="gallery.html">معرض الصور</a></li>
+                    <li><a href="join.html" class="active">انضم للحملة</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>انضم إلى حملة التغيير</h1>
+            <p>كن جزءاً من الحلم، ساهم في بناء مستقبل أفضل لبغداد</p>
+        </div>
+    </section>
+
+    <!-- قسم الدعوة للانضمام -->
+    <section class="join-call">
+        <div class="container">
+            <div class="join-content">
+                <div class="join-text">
+                    <h2>معاً نبني مستقبل أفضل</h2>
+                    <p>انضم إلى آلاف المؤيدين الذين آمنوا بإمكانية التغيير الحقيقي. صوتك مهم، ومشاركتك ضرورية لتحقيق الأهداف التي نسعى إليها جميعاً.</p>
+                    
+                    <div class="why-join">
+                        <h3>لماذا تنضم إلينا؟</h3>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> كن صوتاً للعدالة الاجتماعية</li>
+                            <li><i class="fas fa-check-circle"></i> ساهم في محاربة الفساد</li>
+                            <li><i class="fas fa-check-circle"></i> ادعم مشاريع التنمية المستدامة</li>
+                            <li><i class="fas fa-check-circle"></i> شارك في بناء مجتمع متقدم</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="join-image">
+                    <img src="images/join-campaign.svg" alt="انضم للحملة">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم طرق المشاركة -->
+    <section class="participation-ways">
+        <div class="container">
+            <h2>طرق المشاركة</h2>
+            <div class="ways-grid">
+                <div class="way-card">
+                    <div class="way-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>متطوع ميداني</h3>
+                    <p>شارك في الفعاليات والأنشطة الميدانية، والتواصل مع الناخبين</p>
+                    <ul>
+                        <li>توزيع المنشورات</li>
+                        <li>تنظيم الفعاليات</li>
+                        <li>التواصل مع المواطنين</li>
+                        <li>المشاركة في الحملات</li>
+                    </ul>
+                </div>
+                
+                <div class="way-card">
+                    <div class="way-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>متبرع</h3>
+                    <p>ادعم الحملة مالياً لتمويل الأنشطة والمشاريع الانتخابية</p>
+                    <ul>
+                        <li>تبرعات مالية</li>
+                        <li>دعم الفعاليات</li>
+                        <li>تمويل المواد الإعلانية</li>
+                        <li>رعاية الأنشطة</li>
+                    </ul>
+                </div>
+                
+                <div class="way-card">
+                    <div class="way-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>داعم إعلامي</h3>
+                    <p>انشر رسالة الحملة عبر وسائل التواصل الاجتماعي</p>
+                    <ul>
+                        <li>مشاركة المنشورات</li>
+                        <li>إنتاج المحتوى</li>
+                        <li>التصوير والتوثيق</li>
+                        <li>إدارة الحسابات</li>
+                    </ul>
+                </div>
+                
+                <div class="way-card">
+                    <div class="way-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>منسق محلي</h3>
+                    <p>كن همزة الوصل بين الحملة وأهالي منطقتك</p>
+                    <ul>
+                        <li>تنسيق الأنشطة المحلية</li>
+                        <li>جمع آراء المواطنين</li>
+                        <li>تنظيم اللقاءات</li>
+                        <li>متابعة الاحتياجات</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- استمارة التطوع -->
+    <section class="volunteer-form">
+        <div class="container">
+            <div class="form-container">
+                <h2>استمارة الانضمام للحملة</h2>
+                <p>املأ البيانات التالية وسنتواصل معك قريباً</p>
+                
+                <form class="join-form" id="joinForm">
+                    <div class="form-group">
+                        <label for="fullName">الاسم الكامل</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">العمر</label>
+                            <input type="number" id="age" name="age" min="18" max="70" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gender">الجنس</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">اختر الجنس</option>
+                                <option value="male">ذكر</option>
+                                <option value="female">أنثى</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="area">المنطقة</label>
+                        <select id="area" name="area" required>
+                            <option value="">اختر المنطقة</option>
+                            <option value="karrada">الكرادة</option>
+                            <option value="shaala">الشعلة</option>
+                            <option value="jadiriya">الجادرية</option>
+                            <option value="mansour">المنصور</option>
+                            <option value="adhamiya">الأعظمية</option>
+                            <option value="kadhimiya">الكاظمية</option>
+                            <option value="sadr-city">مدينة الصدر</option>
+                            <option value="new-baghdad">بغداد الجديدة</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">العنوان التفصيلي</label>
+                        <textarea id="address" name="address" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="participationType">نوع المشاركة</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="participationType" value="volunteer">
+                                <span class="checkmark"></span>
+                                متطوع ميداني
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="participationType" value="donor">
+                                <span class="checkmark"></span>
+                                متبرع
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="participationType" value="media">
+                                <span class="checkmark"></span>
+                                داعم إعلامي
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="participationType" value="coordinator">
+                                <span class="checkmark"></span>
+                                منسق محلي
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience">الخبرات السابقة</label>
+                        <textarea id="experience" name="experience" rows="3" placeholder="اذكر أي خبرات سابقة في العمل التطوعي أو السياسي"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="availability">الوقت المتاح للتطوع</label>
+                        <select id="availability" name="availability" required>
+                            <option value="">اختر الوقت المتاح</option>
+                            <option value="full-time">دوام كامل</option>
+                            <option value="part-time">دوام جزئي</option>
+                            <option value="weekends">نهايات الأسبوع</option>
+                            <option value="evenings">المساء فقط</option>
+                            <option value="flexible">مرن</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="motivation">سبب الانضمام</label>
+                        <textarea id="motivation" name="motivation" rows="4" placeholder="لماذا تريد الانضمام لحملة الأستاذ فراس؟"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="agreement" required>
+                            <span class="checkmark"></span>
+                            أوافق على شروط وأحكام المشاركة في الحملة
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">انضم للحملة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم رسائل التشجيع -->
+    <section class="encouragement">
+        <div class="container">
+            <h2>رسائل من قلب الحملة</h2>
+            <div class="encouragement-grid">
+                <div class="encouragement-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"معاً يمكننا تحقيق المستحيل. كل صوت يُحدث فرقاً، وكل جهد يُساهم في البناء."</p>
+                    <h4>- الأستاذ فراس رحيم مجيسر</h4>
+                </div>
+                
+                <div class="encouragement-card">
+                    <i class="fas fa-heart"></i>
+                    <p>"التغيير يبدأ بخطوة، وخطوتك معنا هي بداية طريق طويل نحو مستقبل أفضل."</p>
+                    <h4>- فريق الحملة</h4>
+                </div>
+                
+                <div class="encouragement-card">
+                    <i class="fas fa-star"></i>
+                    <p>"كن النجم الذي ينير الطريق للآخرين. مشاركتك اليوم هي استثمار في غد أجمل."</p>
+                    <h4>- متطوعو الحملة</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>الأستاذ فراس رحيم مجيسر</h3>
+                    <p>صوتٌ للعطاء، وعدٌ للتغيير</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1N5yyHKSvV/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.tiktok.com/@firasmjiser" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="about.html">من هو الأستاذ فراس</a></li>
+                        <li><a href="program.html">البرنامج الانتخابي</a></li>
+                        <li><a href="achievements.html">الإنجازات</a></li>
+                        <li><a href="join.html">انضم للحملة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +964 770 123 4567</p>
+                        <p><i class="fas fa-envelope"></i> info@firasraheem.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> بغداد، العراق</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 الأستاذ فراس رحيم مجيسر. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

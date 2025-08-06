@@ -1,0 +1,431 @@
+/* أيقونات التبديل بين الواجهات - محسنة للهواتف */
+
+/* ===== متغيرات خاصة بأيقونات التبديل ===== */
+:root {
+    --toggle-icon-size-desktop: 24px;
+    --toggle-icon-size-tablet: 20px;
+    --toggle-icon-size-mobile: 18px;
+    --toggle-icon-size-small: 16px;
+    
+    --toggle-bg-primary: #1a365d;
+    --toggle-bg-secondary: #38a169;
+    --toggle-bg-hover: #4299e1;
+    --toggle-bg-active: #2d5aa0;
+    
+    --toggle-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --toggle-shadow-hover: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --toggle-shadow-active: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== أيقونات التبديل العامة ===== */
+.interface-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--toggle-bg-primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--toggle-shadow);
+    position: relative;
+    overflow: hidden;
+    font-size: var(--toggle-icon-size-desktop);
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.interface-toggle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.interface-toggle:hover::before {
+    left: 100%;
+}
+
+.interface-toggle:hover {
+    background: var(--toggle-bg-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--toggle-shadow-hover);
+}
+
+.interface-toggle:active {
+    transform: translateY(0);
+    box-shadow: var(--toggle-shadow-active);
+    background: var(--toggle-bg-active);
+}
+
+.interface-toggle:focus {
+    outline: 2px solid var(--toggle-bg-hover);
+    outline-offset: 2px;
+}
+
+/* ===== أيقونات محددة ===== */
+
+/* أيقونة تبديل الوضع المظلم/الفاتح */
+.theme-toggle {
+    background: linear-gradient(135deg, #2d3748, #4a5568);
+}
+
+.theme-toggle:hover {
+    background: linear-gradient(135deg, #4a5568, #718096);
+}
+
+.theme-toggle.light-mode {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #2d3748;
+}
+
+.theme-toggle.light-mode:hover {
+    background: linear-gradient(135deg, #ffed4e, #faf089);
+}
+
+/* أيقونة تبديل اللغة */
+.language-toggle {
+    background: linear-gradient(135deg, var(--toggle-bg-secondary), #48bb78);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.language-toggle:hover {
+    background: linear-gradient(135deg, #48bb78, #68d391);
+}
+
+/* أيقونة تبديل حجم الخط */
+.font-size-toggle {
+    background: linear-gradient(135deg, #805ad5, #9f7aea);
+}
+
+.font-size-toggle:hover {
+    background: linear-gradient(135deg, #9f7aea, #b794f6);
+}
+
+/* أيقونة تبديل التباين */
+.contrast-toggle {
+    background: linear-gradient(135deg, #e53e3e, #fc8181);
+}
+
+.contrast-toggle:hover {
+    background: linear-gradient(135deg, #fc8181, #feb2b2);
+}
+
+/* أيقونة تبديل الصوت */
+.sound-toggle {
+    background: linear-gradient(135deg, #3182ce, #63b3ed);
+}
+
+.sound-toggle:hover {
+    background: linear-gradient(135deg, #63b3ed, #90cdf4);
+}
+
+.sound-toggle.muted {
+    background: linear-gradient(135deg, #718096, #a0aec0);
+}
+
+/* ===== مجموعة أيقونات التبديل ===== */
+.toggle-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+/* ===== تحسينات للأجهزة اللوحية ===== */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .interface-toggle {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+        font-size: var(--toggle-icon-size-tablet);
+    }
+    
+    .toggle-group {
+        gap: 6px;
+        padding: 6px;
+    }
+}
+
+/* ===== تحسينات للهواتف (768px وأقل) ===== */
+@media (max-width: 768px) {
+    .interface-toggle {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        min-height: 36px;
+        font-size: var(--toggle-icon-size-mobile);
+        border-radius: 6px;
+    }
+    
+    .toggle-group {
+        gap: 6px;
+        padding: 4px;
+        border-radius: 8px;
+    }
+    
+    /* تحسين التأثيرات للمس */
+    .interface-toggle:hover {
+        transform: none;
+    }
+    
+    .interface-toggle:active {
+        transform: scale(0.95);
+    }
+}
+
+/* ===== تحسينات للهواتف الصغيرة (480px وأقل) ===== */
+@media (max-width: 480px) {
+    .interface-toggle {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        min-height: 32px;
+        font-size: var(--toggle-icon-size-small);
+        border-radius: 4px;
+    }
+    
+    .toggle-group {
+        gap: 4px;
+        padding: 3px;
+        border-radius: 6px;
+    }
+    
+    /* تقليل التأثيرات للأداء */
+    .interface-toggle::before {
+        display: none;
+    }
+    
+    .interface-toggle {
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .interface-toggle:hover {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+}
+
+/* ===== تحسينات للهواتف الصغيرة جداً (360px وأقل) ===== */
+@media (max-width: 360px) {
+    .interface-toggle {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        min-height: 28px;
+        font-size: 12px;
+    }
+    
+    .toggle-group {
+        gap: 3px;
+        padding: 2px;
+    }
+    
+    /* إزالة التدرجات للأداء */
+    .theme-toggle,
+    .language-toggle,
+    .font-size-toggle,
+    .contrast-toggle,
+    .sound-toggle {
+        background: var(--toggle-bg-primary);
+    }
+    
+    .theme-toggle.light-mode {
+        background: #ffd700;
+    }
+    
+    .language-toggle {
+        background: var(--toggle-bg-secondary);
+    }
+}
+
+/* ===== تحسينات للأجهزة اللمسية ===== */
+@media (hover: none) and (pointer: coarse) {
+    .interface-toggle {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    .interface-toggle:hover {
+        transform: none;
+        background: var(--toggle-bg-primary);
+    }
+    
+    .interface-toggle:active {
+        transform: scale(0.9);
+        background: var(--toggle-bg-active);
+    }
+    
+    .interface-toggle:focus {
+        outline: 3px solid var(--toggle-bg-hover);
+        outline-offset: 3px;
+    }
+    
+    /* تأثير اهتزاز للهواتف */
+    .interface-toggle:active {
+        animation: vibrate 0.1s;
+    }
+    
+    @keyframes vibrate {
+        0%, 100% { transform: scale(0.9) translateX(0); }
+        25% { transform: scale(0.9) translateX(-1px); }
+        75% { transform: scale(0.9) translateX(1px); }
+    }
+}
+
+/* ===== تحسينات الاتجاه الأفقي ===== */
+@media (max-width: 768px) and (orientation: landscape) and (max-height: 500px) {
+    .interface-toggle {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        min-height: 28px;
+        font-size: 12px;
+    }
+    
+    .toggle-group {
+        gap: 3px;
+        padding: 2px;
+    }
+}
+
+/* ===== تحسينات إمكانية الوصول ===== */
+.interface-toggle[aria-pressed="true"] {
+    background: var(--toggle-bg-active);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.interface-toggle[aria-pressed="true"]::after {
+    content: '✓';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    background: #22c55e;
+    border-radius: 50%;
+    font-size: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+/* ===== تحسينات التباين العالي ===== */
+@media (prefers-contrast: high) {
+    .interface-toggle {
+        border: 2px solid currentColor;
+        background: transparent;
+        color: var(--toggle-bg-primary);
+    }
+    
+    .interface-toggle:hover,
+    .interface-toggle:focus {
+        background: var(--toggle-bg-primary);
+        color: white;
+    }
+    
+    .interface-toggle[aria-pressed="true"] {
+        background: var(--toggle-bg-primary);
+        color: white;
+    }
+}
+
+/* ===== تحسينات الحركة المقللة ===== */
+@media (prefers-reduced-motion: reduce) {
+    .interface-toggle,
+    .interface-toggle::before {
+        transition: none;
+        animation: none;
+    }
+    
+    .interface-toggle:hover {
+        transform: none;
+    }
+    
+    .interface-toggle:active {
+        transform: none;
+    }
+    
+    .interface-toggle::before {
+        display: none;
+    }
+}
+
+/* ===== تحسينات الشفافية المقللة ===== */
+@media (prefers-reduced-transparency: reduce) {
+    .toggle-group {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: none;
+    }
+}
+
+/* ===== تحسينات الأداء ===== */
+.interface-toggle {
+    will-change: transform, background-color;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.interface-toggle::before {
+    will-change: left;
+}
+
+/* ===== تحسينات للشاشات عالية الكثافة ===== */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .interface-toggle {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    
+    .interface-toggle[aria-pressed="true"]::after {
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+}
+
+/* ===== أنماط خاصة للوضع المظلم ===== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --toggle-bg-primary: #4a5568;
+        --toggle-bg-secondary: #48bb78;
+        --toggle-bg-hover: #63b3ed;
+        --toggle-bg-active: #3182ce;
+    }
+    
+    .toggle-group {
+        background: rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* ===== تحسينات للبطارية المنخفضة ===== */
+@media (max-width: 768px) {
+    .interface-toggle.power-save {
+        background: #718096;
+        box-shadow: none;
+        transition: none;
+    }
+    
+    .interface-toggle.power-save::before {
+        display: none;
+    }
+    
+    .interface-toggle.power-save:hover {
+        background: #a0aec0;
+        transform: none;
+        box-shadow: none;
+    }
+}
